@@ -1,0 +1,15 @@
+@font-face {
+  font-family: "HNV";
+  src: url("/assets/font/Helvetica-Now-Var.ttf");
+  font-weight: 100 900; /* Enables all variable weights (Thin to Black) */
+  font-style: normal;
+  font-display: swap;   /* Prevents invisible text while loading */
+}
+
+@font-face {
+  font-family: "Picaflore";
+  src: url("/assets/font/PicaflorGX.ttf") format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
