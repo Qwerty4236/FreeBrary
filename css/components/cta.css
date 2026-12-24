@@ -1,0 +1,32 @@
+a.cta{
+    background-color: var(--Accent);
+    color: var(--Primary);
+    font-optical-sizing: none;
+    font-variation-settings: 'opsz' 12, 'wght' 700, 'wdth' 100;
+    letter-spacing: clamp(-2px, -0.5vw, 0px);
+    z-index: 2;
+    border: 2px solid var(--Primary);
+    padding: 10px 30px;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    box-shadow: 2px 2px 0px 2px var(--Primary);
+    transition: all 0.3s ease;
+}
+
+a.cta:hover{
+    box-shadow: 0px 0px 0px 0px var(--Primary);
+    transform: translate(4px, 4px);
+}
+
+a.cta:active{
+  background-color: var(--Complementary);
+}
+
+button.cta{
+    background-color: var(--Accent);
+    color: var(--Primary);
+    /* border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease; */
+}

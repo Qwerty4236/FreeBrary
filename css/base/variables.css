@@ -2,6 +2,8 @@
   --Primary:#0B090B;
   --Secondary:#F5F5F5;
   --LightGray:#878687;
+  --Gray:#575757;
+  --SuperLightGray:#BDBDBD;
   --Accent:#FFA1FF;
   --DarkAccent:#D455D4;
   --Complementary:#A1FFA1;
@@ -9,8 +11,6 @@
   --Error:#F0383B;
   --ErrorText:#CC0306; /* Text color for error toast (for AA accessibility) */
   --LightError:#FFC0C0;
-  --Disabled:#575757;
-  --LightDisabled:#BDBDBD;
   --LightBlue:#A4D1F2;
   --HelveticaNowVar: "HNV", helvetica, sans-serif;
   --Picaflore: "Picaflore", "Times New Roman", serif;

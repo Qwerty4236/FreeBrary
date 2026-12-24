@@ -1,0 +1,17 @@
+.transitionBG{
+  width: 100vw;
+  height: 0;
+  background-color: var(--Primary);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.transitionBG img{
+  width: 50%;
+}

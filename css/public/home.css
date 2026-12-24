@@ -1,0 +1,116 @@
+.hero , .info , .pageCTA{
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.heroImageContainer{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-width: 1440px;
+  background-image: url('/assets/image/HeroImage.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+}
+
+.heroImageContainer::after{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: color-mix(in srgb, var(--Primary) 45%, transparent);
+  z-index: 1;
+}
+
+
+
+.info{
+  background-color: var(--Accent);
+  flex-direction: column;
+  padding: 0 60px;
+  line-height: 1.1;
+  gap: 30px;
+}
+
+.info p{
+  font-size: clamp(1rem,3vw,48px);
+  font-variation-settings: 'opsz' 12, 'wght' 300, 'wdth' 100;
+  letter-spacing: -2px;
+}
+
+.info p:nth-child(1) span:nth-child(1){
+  font-variation-settings: 'opsz' 30, 'wght' 900, 'wdth' 75;
+}
+.info p:nth-child(1) span:nth-child(2){
+  font-variation-settings: 'opsz' 30, 'wght' 900, 'wdth' 100;
+}
+.info p:nth-child(2) span:nth-child(1){
+  font-family: var(--Picaflore);
+}
+.info p:nth-child(2) span:nth-child(2){
+  font-variation-settings: 'opsz' 30, 'wght' 200, 'wdth' 100;
+}
+
+.pageCTA{
+  background-color: var(--Complementary);
+}
+
+.flexTheHero{
+  color: var(--Secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  gap: 6px;
+}
+
+.flexTheHero h3{
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' 12, 'wght' 700, 'wdth' 100;
+  letter-spacing: clamp(-2px, -0.5vw, 0px);
+  text-align: center;
+  line-height: 1;
+}
+
+.bigT{
+  font-family: var(--Picaflore);
+  font-size: clamp(4rem, 10vw, 8rem);
+  font-weight: 180;
+  text-align: center;
+  line-height: 1;
+}
+
+.mini{
+  font-size: clamp(1rem, 1.5vw, 24px);
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' 12, 'wght' 300, 'wdth' 100;
+  letter-spacing: clamp(-1px, -0.25vw, 0px);
+  text-align: center;
+}
+
+.flexTheCTA{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+@media (max-width: 768px) {
+  .info p{
+    letter-spacing: 0px;
+  }
+}
