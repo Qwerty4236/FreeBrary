@@ -1,1 +1,12 @@
 @import url('./login.css');
+
+ul li{
+  line-height: 1.2;
+  font-variation-settings: 'opsz' 30, 'wght' 300, 'wdth' 100;
+  color: var(--LightGray);
+  font-size: clamp(11px,1vw,15px);
+}
+
+.correct-li{
+  color: var(--DarkComplementary);
+}

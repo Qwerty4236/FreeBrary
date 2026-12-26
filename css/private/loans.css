@@ -1,0 +1,26 @@
+#loans-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 10px;
+    padding: 20px 0;
+}
+
+.loan-card{
+  display: flex;
+  align-self: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--Primary);
+  height: 100%;
+  width: 100%;
+}
+
+.loan-card h3{
+  line-height: 1;
+  margin-bottom: 10px;
+  font-family: var(--Picaflore);
+  font-weight: 900;
+  font-size: clamp(1.5rem, 2vw, 2rem);;
+}

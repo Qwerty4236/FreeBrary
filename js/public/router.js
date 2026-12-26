@@ -1,9 +1,11 @@
 import { fetchPage } from "../utils/fetchPage.js";
 import { renderIcons } from "../utils/featIconLoading.js";
 import { transitions } from "../animations/core/transitions.js";
+import { initSignup } from "../components/signeup.js";
+import { initLogin } from "../components/login.js";
 
 
-export function createPublicRouter(routes, header) {
+export function createPublicRouter(routes, header) { // fuck this router 
   const content = document.querySelector("#app");
   const transitionBG=transitions(document.querySelector(".transitionBG"))
   async function loadPage(path, okTranstion=true) {
@@ -19,6 +21,12 @@ export function createPublicRouter(routes, header) {
       await fetchPage(content, route);
       // 2. Update header, footer and active navigation indicator
       header.updateActiveLink(path);
+      if (path === '/signup') {
+        initSignup()
+      }
+      if (path === '/login') {
+        initLogin()
+      }
       renderIcons()
       // 3. Scroll to the top
       window.scrollTo({

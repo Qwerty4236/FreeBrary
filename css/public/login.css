@@ -1,0 +1,138 @@
+#log{
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  align-items: center;
+}
+
+.form-inputs, .form-links, .form-title{
+  max-width: 444px;
+  width: 100%;
+}
+
+.form-video, .form{
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.form-video video{
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+  object-fit: cover;
+}
+
+.form{
+  background-color: var(--Secondary);
+}
+
+form{
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 0 20px;
+}
+
+.form-title{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 5px;
+}
+
+.form-title img{
+  mix-blend-mode: exclusion;
+}
+
+.form-title .texts h3{
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  letter-spacing: -1.3px;
+}
+
+.form-title .texts p{
+  font-variation-settings: 'opsz' 30, 'wght' 300, 'wdth' 100;
+}
+
+.form-inputs{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.form-inputs div{
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 8px;
+}
+
+.form-inputs div label{
+  font-variation-settings: 'opsz' 30, 'wght' 700, 'wdth' 100;
+}
+
+
+.form-inputs div input{
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 0;
+  border: 1px solid var(--Primary);
+  transition: all 1s ease;
+  outline: 0;
+  font-variation-settings: 'opsz' 30, 'wght' 500, 'wdth' 100;
+}
+.form-inputs div input::placeholder{
+  /* font-family: var(--HelveticaNowVar); */
+  color: var(--LightGray);
+  font-variation-settings: 'opsz' 30, 'wght' 300, 'wdth' 100;
+}
+.form-inputs div input:focus{
+  border-radius: 0;
+  border-color: var(--DarkAccent);
+  outline: 1.4px solid var(--DarkAccent);
+}
+
+.form-links{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.form-links button{
+  width: 100%;
+}
+
+.form-links p{
+  line-height: 1;
+  font-variation-settings: 'opsz' 30, 'wght' 300, 'wdth' 100;
+  font-size: clamp(11px,1vw,15px);
+
+}
+.form-links p a{
+  color: var(--DarkAccent);
+}
+
+.error{
+  color: var(--ErrorText);
+  font-variation-settings: 'opsz' 12, 'wght' 400, 'wdth' 100;
+  font-size: clamp(11px,1vw,15px);
+}
+
+@media (max-width: 768px) {
+  .form-video{
+    display: none;
+  }
+}
+
+@media (max-height: 680px) {
+  form{
+    gap: 5px;
+  }
+}

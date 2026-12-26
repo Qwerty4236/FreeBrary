@@ -2,7 +2,7 @@ import { createPublicRouter } from "./router.js";
 import { fetchPage } from "../utils/fetchPage.js";
 import { initHeader } from "../components/header.js";
 
-async function init() {
+export async function initPublicApp() {
     const headerElement = document.querySelector("#header");
     const footerElement = document.querySelector("#footer");
 
@@ -20,5 +20,3 @@ async function init() {
 
     router.start();
 }
-
-init();

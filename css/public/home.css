@@ -1,4 +1,4 @@
-.hero , .info , .pageCTA{
+#hero , #info , #pageCTA{
   width: 100%;
   height: 100vh;
   display: flex;
@@ -35,7 +35,7 @@
 
 
 
-.info{
+#info{
   background-color: var(--Accent);
   flex-direction: column;
   padding: 0 60px;
@@ -43,26 +43,26 @@
   gap: 30px;
 }
 
-.info p{
+#info p{
   font-size: clamp(1rem,3vw,48px);
   font-variation-settings: 'opsz' 12, 'wght' 300, 'wdth' 100;
   letter-spacing: -2px;
 }
 
-.info p:nth-child(1) span:nth-child(1){
+#info p:nth-child(1) span:nth-child(1){
   font-variation-settings: 'opsz' 30, 'wght' 900, 'wdth' 75;
 }
-.info p:nth-child(1) span:nth-child(2){
+#info p:nth-child(1) span:nth-child(2){
   font-variation-settings: 'opsz' 30, 'wght' 900, 'wdth' 100;
 }
-.info p:nth-child(2) span:nth-child(1){
+#info p:nth-child(2) span:nth-child(1){
   font-family: var(--Picaflore);
 }
-.info p:nth-child(2) span:nth-child(2){
+#info p:nth-child(2) span:nth-child(2){
   font-variation-settings: 'opsz' 30, 'wght' 200, 'wdth' 100;
 }
 
-.pageCTA{
+#pageCTA{
   background-color: var(--Complementary);
 }
 

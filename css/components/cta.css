@@ -24,9 +24,14 @@ a.cta:active{
 button.cta{
     background-color: var(--Accent);
     color: var(--Primary);
-    /* border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s ease; */
+    font-variation-settings: 'opsz' 12, 'wght' 800, 'wdth' 100;
+    letter-spacing: clamp(-1.3px, -0.5vw, 0px);
+    border: 2px solid var(--Primary);
+    padding: 10px 30px;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    transition: all 0.3s ease;
+}
+
+button.cta:hover{
+    background-color: var(--Complementary);
 }

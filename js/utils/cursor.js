@@ -38,4 +38,7 @@ export function initCursor() {
         if (cursor.style.display === "none") return;
         upCursor(cursor);
     });
+    document.addEventListener('contextmenu', (event) => {
+        event.preventDefault();
+    });
 }

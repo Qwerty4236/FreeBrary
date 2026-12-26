@@ -1,0 +1,56 @@
+#general-info{
+  display: flex;
+  flex-direction: column;
+}
+
+ .text{
+  display: flex;
+  flex-direction: column;
+}
+
+ .text h2{
+  font-family: var(--Picaflore);
+  font-size: clamp(1rem,3vw,48px);
+}
+
+.text .welcome{
+  font-variation-settings: 'opsz' 12, 'wght' 200, 'wdth' 100;
+  letter-spacing: -.8px;
+}
+
+#general-info .info-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+  max-height: 536px;
+  height: 100vh;
+}
+
+#general-info .info-grid .card{
+  border: 2px solid var(--Primary);
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+#general-info .info-grid .card .infos{
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+#general-info .info-grid .card h3{
+  font-family: var(--Picaflore);
+  font-size: clamp(1.5rem, 2vw, 2rem);
+}
+
+#general-info .info-grid .card .infos h4{
+  font-size: clamp(1.5rem, 2vw, 2rem);
+}
+#general-info .info-grid .card .infos .desc{
+  font-variation-settings: 'opsz' 12, 'wght' 300, 'wdth' 100;
+  letter-spacing: -.8px;
+}
+

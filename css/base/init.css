@@ -3,6 +3,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  font-family: inherit;
 }
 
 a {
@@ -12,4 +13,14 @@ a {
 
 ul, ol {
   list-style: none;
+}
+
+#app{
+  max-width: 1440px;
+  margin: auto;
+}
+
+body{
+  background-color: var(--Primary);
+  font-family: var(--HelveticaNowVar);
 }
