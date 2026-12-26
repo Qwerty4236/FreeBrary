@@ -64,3 +64,54 @@
 .book-management button.delete-book:hover{
   background-color: var(--LightError);
 }
+.books-toolbar{
+  display: flex;
+}
+
+.books-toolbar input{
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 0;
+  border: 1px solid var(--Primary);
+  transition: all 1s ease;
+  outline: 0;
+  font-variation-settings: 'opsz' 30, 'wght' 500, 'wdth' 100;
+}
+.books-toolbar input::placeholder{
+  /* font-family: var(--HelveticaNowVar); */
+  color: var(--LightGray);
+  font-variation-settings: 'opsz' 30, 'wght' 300, 'wdth' 100;
+}
+.books-toolbar input:focus, .books-toolbar select:focus{
+  border-radius: 0;
+  border-color: var(--DarkAccent);
+  outline: 1.4px solid var(--DarkAccent);
+}
+
+.books-toolbar select{
+  border-radius: 0;
+  border: 1px solid var(--Primary);
+  transition: all 1s;
+}
+
+#add-book-btn{
+  padding: 10px;
+  background-color: var(--Secondary);
+  border: 1px solid var(--Primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-variation-settings: 'opsz' 12, 'wght' 800, 'wdth' 100;
+  color: var(--Primary);
+  transition: all 0.5s;
+}
+#add-book-btn:hover{
+  background-color: var(--Primary);
+  color: var(--Secondary);
+}
+
+#books-actions{
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}

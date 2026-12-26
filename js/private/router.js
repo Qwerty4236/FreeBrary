@@ -21,7 +21,7 @@ export function createAppRouter(routes) {
             });
             // Initialize page-specific components here
             if (route.init) {
-                route.init();
+                await route.init();
             }
 
             window.scrollTo({ top: 0, behavior: "instant" });

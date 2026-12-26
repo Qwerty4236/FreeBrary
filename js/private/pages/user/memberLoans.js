@@ -3,7 +3,8 @@ import { getLoanStatus } from "../../../services/loanService.js";
 
 export function initMemberLoans(loans, memberId) {
     const container = document.querySelector("#loans-container");
-
+    document.querySelector("#add-loan-form")?.remove();
+    
     const books = getBooks();
 
     const memberLoans = loans.filter(

@@ -1,51 +1,180 @@
 import { getBooks } from "../../../services/bookService.js";
 import { getClients } from "../../../services/clientService.js";
+
 import {
-    getLoanStatus,
-    returnBook
+  getLoans,
+  getLoanStatus,
+  returnBook,
+  createLoan,
+  getBorrowedCopies,
 } from "../../../services/loanService.js";
 
+export function initAdminLoans() {
+  const container = document.querySelector("#loans-container");
+  const filterSelect = document.querySelector("#loans-filter");
+  const searchInput = document.querySelector("#loans-search");
+  const form = document.querySelector("#add-loan-form");
+  const memberSelect = document.querySelector("#loan-member");
+  const bookSelect = document.querySelector("#loan-book");
+  const durationSelect = document.querySelector("#loan-duration");
+  const errorElement = document.querySelector("#loan-form-error");
 
-export function initAdminLoans(loans) {
-    const container = document.querySelector("#loans-container");
+  if (!container) {
+    console.error("Loans container not found.");
+    return;
+  }
 
+  function render() {
+    const loans = getLoans();
     const books = getBooks();
     const clients = getClients();
 
-    container.innerHTML = loans.map(loan => {
-        const book = books.find(book => book.id === loan.bookId);
-        const member = clients.find(client => client.id === loan.memberId);
+    const filter = filterSelect?.value || "all";
+    const query = searchInput?.value.trim().toLowerCase() || "";
 
-        if (!book || !member) return "";
+    container.replaceChildren();
 
-        const status = getLoanStatus(loan);
+    const filteredLoans = loans.filter((loan) => {
+      const book = books.find((item) => item.id === loan.bookId);
+      const member = clients.find((item) => item.id === loan.memberId);
+
+      if (!book || !member) return false;
+
+      const status = getLoanStatus(loan);
+
+      const matchesStatus = filter === "all" || status === filter;
+
+      const matchesSearch =
+        book.title.toLowerCase().includes(query) ||
+        member.email.toLowerCase().includes(query);
+
+      return matchesStatus && matchesSearch;
+    });
+
+    if (filteredLoans.length === 0) {
+      const empty = document.createElement("p");
+      empty.textContent = "No loans found.";
+      container.append(empty);
+      return;
+    }
+
+    filteredLoans.forEach((loan) => {
+      const book = books.find((item) => item.id === loan.bookId);
+      const member = clients.find((item) => item.id === loan.memberId);
+
+      const status = getLoanStatus(loan);
+
+      const card = document.createElement("article");
+      card.className = "loan-card";
+
+      const title = document.createElement("h3");
+      title.textContent = book.title;
+
+      const email = document.createElement("p");
+      email.textContent = `Member: ${member.email}`;
+
+      const borrowed = document.createElement("p");
+      borrowed.textContent = `Borrowed: ${new Date(loan.borrowedAt).toLocaleDateString("en-GB")}`;
+
+      const due = document.createElement("p");
+      due.textContent = `Due: ${new Date(loan.dueAt).toLocaleDateString("en-GB")}`;
+
+      const statusElement = document.createElement("span");
+      statusElement.className = `status status-${status}`;
+      statusElement.textContent = status;
+
+      card.append(title, email, borrowed, due, statusElement);
+
+      if (status !== "returned") {
+        const button = document.createElement("button");
+        button.className = "return-btn";
+        button.dataset.loanId = loan.id;
+        button.textContent = "Mark as returned";
+
+        card.append(button);
+      }
+
+      container.append(card);
+    });
+  }
+
+  function populateForm() {
+    const members = getClients().filter((client) => client.role === "member");
+
+    const books = getBooks();
+
+    memberSelect.innerHTML = `
+        <option value="">Select a member</option>
+        ${members
+          .map(
+            (member) => `
+            <option value="${member.id}">
+                ${member.email}
+            </option>
+        `,
+          )
+          .join("")}
+    `;
+
+    bookSelect.innerHTML = `
+    <option value="">Select a book</option>
+    ${books
+      .map((book) => {
+        const borrowedCopies = getBorrowedCopies(book.id);
+        const availableCopies = book.totalCopies - borrowedCopies;
 
         return `
-            <article class="loan-card">
-                <h3>${book.title}</h3>
-                <p>Member: ${member.email}</p>
-                <p>Borrowed: ${new Date(loan.borrowedAt).toLocaleDateString('en-GB', {day: '2-digit',month: '2-digit',year: 'numeric',})}</p>
-                <p>Due: ${new Date(loan.dueAt).toLocaleDateString('en-GB', {day: '2-digit',month: '2-digit',year: 'numeric',})}</p>
-
-                <span class="status status-${status}">${status}</span>
-
-                ${status !== "returned" ? `
-                    <button class="return-btn" data-loan-id="${loan.id}">
-                        Mark as returned
-                    </button>
-                ` : ""}
-            </article>
+            <option
+                value="${book.id}"
+                ${availableCopies <= 0 ? "disabled" : ""}
+            >
+                ${book.title} (${availableCopies} available)
+            </option>
         `;
-    }).join("");
+      })
+      .join("")}
+`;
+  }
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-    container.addEventListener("click", event => {
-        const button = event.target.closest(".return-btn");
+    const memberId = memberSelect.value;
+    const bookId = bookSelect.value;
+    const duration = Number(durationSelect.value);
 
-        if (!button) return;
+    errorElement.textContent = "";
 
-        returnBook(button.dataset.loanId);
-        initAdminLoans(
-            JSON.parse(localStorage.getItem("loans")) || []
-        );
-    });
+    try {
+      createLoan(bookId, memberId, duration);
+
+      form.reset();
+      durationSelect.value = "14";
+
+      populateForm();
+      render();
+    } catch (error) {
+      errorElement.textContent = error.message;
+    }
+  });
+
+  filterSelect?.addEventListener("change", render);
+  searchInput?.addEventListener("input", render);
+
+  container.addEventListener("click", (event) => {
+    const button = event.target.closest(".return-btn");
+
+    if (!button || !container.contains(button)) return;
+
+    try {
+      returnBook(button.dataset.loanId);
+      populateForm();
+      render();
+    } catch (error) {
+      console.error("Could not return book:", error);
+      alert(error.message);
+    }
+  });
+
+  populateForm();
+  render();
 }

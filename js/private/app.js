@@ -6,6 +6,10 @@ import { getClientById } from "../services/clientService.js";
 import { createAppRouter } from "./router.js";
 import { initBooks } from "./pages/book.js";
 import { initLoans } from "./pages/loans.js";
+import { initDashboard } from "./pages/dashboard.js";
+import { initMemberDashboard } from "./pages/user/memberDashboad.js";
+import { initAdminDashboard } from "./pages/admin/adminDashboard.js";
+import { initMembers } from "./pages/admin/members.js";
 
 export async function initApp() {
   const session = getSession();
@@ -30,7 +34,12 @@ export async function initApp() {
 
   const routes = {
     "/app/dashboard": {
-      file: "/pages/private/dashboard.html",
+      file:
+        client.role === "admin"
+          ? "/pages/private/dashboard.html"
+          : "/pages/private/dashboard-member.html",
+
+      init: client.role === "admin" ? initAdminDashboard : initMemberDashboard,
     },
 
     "/app/books": {
@@ -50,6 +59,7 @@ export async function initApp() {
   if (client.role === "admin") {
     routes["/app/members"] = {
       file: "/pages/private/data_base.html",
+      init: initMembers,
     };
   }
 

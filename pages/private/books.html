@@ -1,26 +1,26 @@
 <section class="books-page">
   <div class="text">
     <h2>BOOKS</h2>
-    <p class="welcome">Welcome back</p>
+    <!-- <p class="welcome">Welcome back</p> -->
   </div>
-        <div id="books-actions"></div>
-    </header>
-
-    <section class="books-toolbar">
-        <input
-            type="search"
-            id="books-search"
-            placeholder="Search books..."
-        >
-
-        <select id="books-filter">
-            <option value="all">All genres</option>
-            <option value="fiction">Fiction</option>
-            <option value="science">Science</option>
-        </select>
-    </section>
+  
+  <section class="books-toolbar">
+    <input type="search" id="books-search" placeholder="Search books...">
+    
+    <select id="books-sort">
+      <option value="title-asc">Title: A → Z</option>
+      <option value="title-desc">Title: Z → A</option>
+      <option value="author-asc">Author: A → Z</option>
+      <option value="author-desc">Author: Z → A</option>
+      <option value="publicationYear-desc">Newest first</option>
+      <option value="publicationYear-asc">Oldest first</option>
+      <option value="totalCopies-desc">Most copies</option>
+      <option value="totalCopies-asc">Fewest copies</option>
+    </select>
+  </section>
+  <div id="books-actions"></div>
 
     <section id="books-container" class="books-grid">
-        <!-- Books will be rendered here -->
+        
     </section>
 </section>

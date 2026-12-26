@@ -1,0 +1,97 @@
+
+<section class="members-page">
+
+  <div class="members-heading">
+    <div class="text">
+      <h2>MEMBERS</h2>
+      <p class="welcome">Manage your library members.</p>
+    </div>
+
+    <button type="button" id="add-member-btn">
+      + ADD MEMBER
+    </button>
+  </div>
+
+  <!-- Statistics -->
+  <div class="members-stats">
+    <div class="card">
+      <h3>TOTAL MEMBERS</h3>
+      <p id="total-members">0</p>
+    </div>
+
+    <div class="card">
+      <h3>NEW THIS MONTH</h3>
+      <p id="new-members">0</p>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div class="members-toolbar">
+    <input
+      type="search"
+      id="member-search"
+      placeholder="Search by email..."
+      autocomplete="off"
+    >
+  </div>
+
+  <!-- Member form -->
+  <form id="member-form" class="member-form" hidden>
+    <div class="member-form-heading">
+      <h3 id="member-form-title">ADD MEMBER</h3>
+      <button type="button" id="cancel-member-btn" aria-label="Close form">X</button>
+    </div>
+
+    <input type="hidden" id="member-id">
+
+    <label>
+      Email
+      <input
+        type="email"
+        id="member-email"
+        placeholder="member@example.com"
+        required
+      >
+    </label>
+
+    <label>
+      Password
+      <input
+        type="password"
+        id="member-password"
+        placeholder="Enter password"
+        minlength="6"
+      >
+    </label>
+
+    <p id="member-form-error" role="alert"></p>
+
+    <div class="member-form-actions">
+      <button type="button" id="cancel-member-btn-secondary">
+        CANCEL
+      </button>
+
+      <button type="submit" id="save-member-btn">
+        ADD MEMBER
+      </button>
+    </div>
+  </form>
+
+  <!-- Members table -->
+  <div class="members-table-wrapper">
+    <table class="members-table">
+      <thead>
+        <tr>
+          <th>EMAIL</th>
+          <th>REGISTERED</th>
+          <th>ACTIONS</th>
+        </tr>
+      </thead>
+
+      <tbody id="members-list"></tbody>
+    </table>
+
+    <p id="members-empty" hidden>No members found.</p>
+  </div>
+
+</section>

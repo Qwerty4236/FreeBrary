@@ -15,10 +15,10 @@ export function renderAppShell(role) {
                     <a href="/app/books" data-link><i data-lucide="book"></i>Books</a>
                     <a href="/app/loans" data-link><i data-lucide="book-up"></i>Loans</a>
                     ${adminLink}
+                    <a href="/app/settings" data-link><i data-lucide="settings"></i>Settings</a>
                 </nav>
 
                 <div class="sidebar-footer">
-                    <a href="/app/settings" data-link><i data-lucide="settings"></i>Settings</a>
                 <button id="logout" class="logout"><i data-lucide="arrow-left"></i>Logout</button>
             </div>
         </aside>

@@ -1,5 +1,7 @@
-
-import { getBooks } from "./bookService.js";
+import {
+    getBooks,
+    getAvailableCopies
+} from "./bookService.js";
 import { defaultLoans } from "../storage/defaultLoans.js";
 
 const LOANS_KEY = "loans";
@@ -43,8 +45,8 @@ export function createLoan(bookId, memberId, duration = 14) {
         throw new Error("Member ID is required.");
     }
 
-    if (book.availableCopies <= 0) {
-        throw new Error("No available copies.");
+    if (getAvailableCopies(bookId) <= 0) {
+      throw new Error("No available copies.");
     }
 
     const borrowedAt = new Date();
@@ -61,9 +63,7 @@ export function createLoan(bookId, memberId, duration = 14) {
         returnedAt: null
     };
 
-    book.availableCopies -= 1;
 
-    localStorage.setItem("books", JSON.stringify(books));
 
     loans.push(loan);
     saveLoans(loans);
@@ -93,10 +93,8 @@ export function returnBook(loanId) {
     }
 
     loan.returnedAt = new Date().toISOString();
-    book.availableCopies += 1;
 
     saveLoans(loans);
-    localStorage.setItem("books", JSON.stringify(books));
 
     return loan;
 }

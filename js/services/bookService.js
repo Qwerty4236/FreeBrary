@@ -90,6 +90,50 @@ export async function searchBookByISBN(isbn) {
     };
 }
 
+
+export function saveBookFromMetadata(metadata, copies = 1) {
+    const books = getBooks();
+    const cleanISBN = metadata.isbn?.replace(/[-\s]/g, "");
+
+    if (!cleanISBN) {
+        throw new Error("The book has no valid ISBN.");
+    }
+
+    const quantity = Number(copies);
+
+    if (!Number.isInteger(quantity) || quantity < 1) {
+        throw new Error("Enter a valid number of copies.");
+    }
+
+    const existingBook = books.find(book =>
+        book.isbn?.replace(/[-\s]/g, "") === cleanISBN
+    );
+
+    if (existingBook) {
+        existingBook.totalCopies += quantity;
+        existingBook.availableCopies += quantity;
+
+        saveBooks(books);
+
+        return { book: existingBook, isNew: false };
+    }
+
+    const newBook = {
+        id: crypto.randomUUID(),
+        ...metadata,
+        isbn: cleanISBN,
+        totalCopies: quantity,
+        availableCopies: quantity,
+        createdAt: new Date().toISOString()
+    };
+
+    books.push(newBook);
+    saveBooks(books);
+
+    return { book: newBook, isNew: true };
+}
+
+
 // Add a new book or another copy
 export async function addBook(isbn) {
     const cleanISBN = isbn.replace(/[-\s]/g, "");
@@ -107,7 +151,6 @@ export async function addBook(isbn) {
     // Existing book: don't call the API again
     if (existingBook) {
         existingBook.totalCopies += 1;
-        existingBook.availableCopies += 1;
 
         saveBooks(books);
 
@@ -121,7 +164,6 @@ export async function addBook(isbn) {
         id: crypto.randomUUID(),
         ...metadata,
         totalCopies: 1,
-        availableCopies: 1,
         createdAt: new Date().toISOString()
     };
 
@@ -198,11 +240,8 @@ export async function seedRandomBooks(count = 10) {
                 description: null,
                 cover,
                 totalCopies: Math.floor(Math.random() * 4) + 2,
-                availableCopies: 0,
                 createdAt: new Date().toISOString()
             };
-
-            newBook.availableCopies = newBook.totalCopies;
 
             books.push(newBook);
             imported.push(newBook);
@@ -263,20 +302,30 @@ export function deleteBook(bookId) {
     saveBooks(updatedBooks);
 }
 
-export function searchBooks(query) {
+export function searchBooks(query = "") {
     const books = getBooks();
-    const value = query.trim().toLowerCase();
+    const value = String(query).trim().toLowerCase();
 
     if (!value) return books;
 
-    return books.filter(book =>
-        book.title.toLowerCase().includes(value) ||
-        book.author.toLowerCase().includes(value) ||
-        book.isbn.includes(value) ||
-        book.genre.some(genre =>
-            genre.toLowerCase().includes(value)
-        )
-    );
+    return books.filter(book => {
+        const title = String(book.title || "").toLowerCase();
+        const author = String(book.author || "").toLowerCase();
+        const isbn = String(book.isbn || "").toLowerCase();
+
+        const genres = Array.isArray(book.genre)
+            ? book.genre
+            : [];
+
+        return (
+            title.includes(value) ||
+            author.includes(value) ||
+            isbn.includes(value) ||
+            genres.some(genre =>
+                String(genre).toLowerCase().includes(value)
+            )
+        );
+    });
 }
 
 export function createBook(bookData) {
@@ -299,7 +348,6 @@ export function createBook(bookData) {
         description: bookData.description || null,
         cover: bookData.cover || null,
         totalCopies: Number(bookData.totalCopies) || 0,
-        availableCopies: Number(bookData.totalCopies) || 0,
         createdAt: new Date().toISOString()
     };
 
@@ -307,4 +355,19 @@ export function createBook(bookData) {
     saveBooks(books);
 
     return newBook;
+}
+
+export function getAvailableCopies(bookId) {
+    const books = getBooks();
+    const loans = getLoans();
+
+    const book = books.find(book => book.id === bookId);
+
+    if (!book) return 0;
+
+    const borrowedCopies = loans.filter(
+        loan => loan.bookId === bookId && !loan.returnedAt
+    ).length;
+
+    return Math.max(0, book.totalCopies - borrowedCopies);
 }

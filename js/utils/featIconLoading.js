@@ -1,4 +1,4 @@
-import { createIcons, LibraryBig, Activity, Telescope, Book, FolderKanban, LayoutGrid, BookUp, Database, User, Settings, ArrowLeft} from "lucide";
+import { createIcons, LibraryBig, Activity, Telescope, Book, FolderKanban, LayoutGrid, BookUp, Database, User, Settings, ArrowLeft, X} from "lucide";
 
 export function renderIcons() {
   createIcons({
@@ -13,7 +13,8 @@ export function renderIcons() {
       Database,
       User,
       Settings,
-      ArrowLeft
+      ArrowLeft,
+      X
     },
   });
 }

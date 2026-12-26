@@ -18,3 +18,6 @@
 @import url('./private/dashboard.css');
 @import url('./private/books.css');
 @import url('./private/loans.css');
+@import url('./private/data-base.css');
+
+@import url('./components/modal.css');

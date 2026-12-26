@@ -1,0 +1,69 @@
+<section class="member-dashboard">
+  <div class="text">
+    <h2>MY DASHBOARD</h2>
+    <p class="welcome">Your reading activity at a glance.</p>
+  </div>
+
+  <section class="info-grid">
+    <div class="card">
+      <h3>Total loans</h3>
+      <div class="infos">
+        <h4 id="total-loans">0</h4>
+        <p>Books borrowed</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Currently borrowed</h3>
+      <div class="infos">
+        <h4 id="active-loans">0</h4>
+        <p>Not yet returned</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Returned</h3>
+      <div class="infos">
+        <h4 id="returned-loans">0</h4>
+        <p>Books completed</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Overdue</h3>
+      <div class="infos">
+        <h4 id="overdue-loans">0</h4>
+        <p>Need your attention</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dashboard-section">
+    <h3>BEST SELLERS</h3>
+    <div id="best-sellers" class="dashboard-book-list"></div>
+  </section>
+
+  <section class="dashboard-section">
+    <h3>TRENDING THIS MONTH</h3>
+    <div id="trending-books" class="dashboard-book-list"></div>
+  </section>
+
+  <section class="dashboard-section">
+    <div class="section-header">
+      <h3>YOUR FAVORITE GENRES</h3>
+
+      <select id="genre-chart-type">
+        <option value="doughnut">Doughnut</option>
+        <option value="pie">Pie</option>
+      </select>
+    </div>
+
+    <div id="genre-chart-wrapper">
+      <canvas id="genre-chart"></canvas>
+    </div>
+
+    <p id="genre-chart-empty" hidden>
+      Borrow more books to discover your favorite genres.
+    </p>
+  </section>
+</section>
