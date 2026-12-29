@@ -110,6 +110,20 @@ This makes it possible to test the application without setting up a database. Ho
 
 This project is developed for educational purposes. Authentication and data storage are currently handled on the client side, so the application is not intended for production use.
 
+### Use of Artificial Intelligence
+
+Artificial Intelligence tools, particularly ChatGPT, were used as supporting tools during the development of FreeBrary.
+
+Their use was limited to specific tasks, such as:
+- Getting assistance with certain CSS elements and design adjustments.
+- Understanding and troubleshooting parts of the code.
+- Exploring possible solutions and improving existing implementations.
+- Assisting with the preparation and organization of the project documentation.
+
+However, the project was primarily developed through my own work, including its architecture, organization, implementation of features, and integration of its different components.
+
+AI-generated suggestions were treated as assistance rather than finished solutions, and the code was reviewed, adapted, and integrated into the project.
+
 ---
 
 **FreeBrary — Library management made simple.**
