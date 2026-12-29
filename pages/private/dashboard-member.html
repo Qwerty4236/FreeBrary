@@ -66,4 +66,39 @@
       Borrow more books to discover your favorite genres.
     </p>
   </section>
+
+  <section class="dashboard-section">
+    <div class="chart-header">
+      <div>
+        <h3>My borrowing activity</h3>
+        <p>Track your borrowing history over time.</p>
+      </div>
+
+      <div class="chart-filters">
+        <select id="loans-year-filter">
+          <option value="all">All years</option>
+        </select>
+
+        <select id="loans-month-filter">
+          <option value="all">All months</option>
+          <option value="0">January</option>
+          <option value="1">February</option>
+          <option value="2">March</option>
+          <option value="3">April</option>
+          <option value="4">May</option>
+          <option value="5">June</option>
+          <option value="6">July</option>
+          <option value="7">August</option>
+          <option value="8">September</option>
+          <option value="9">October</option>
+          <option value="10">November</option>
+          <option value="11">December</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="tube-chart-container">
+      <canvas id="member-loans-chart"></canvas>
+    </div>
+  </section>
 </section>

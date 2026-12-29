@@ -11,11 +11,17 @@ import {
 
 import { stopLenis, startLenis } from "../../../animations/lenis.js";
 
+import { paginate, renderPagination } from "../../../utils/pagination.js";
+
 export function initAdminBooks() {
   const container = document.querySelector("#books-container");
   const actions = document.querySelector("#books-actions");
   const searchInput = document.querySelector("#books-search");
   const sortSelect = document.querySelector("#books-sort");
+  const paginationContainer = document.querySelector("#books-pagination");
+  let currentPage = 1;
+  const pageSize = 10;
+
   if (!container || !actions) {
     console.error("Books page elements not found.");
     return;
@@ -23,12 +29,12 @@ export function initAdminBooks() {
 
   let pendingBook = null;
 
-  // Add button
+  // --------------------------------------Add button-------------------------------------
   actions.innerHTML = `
         <button id="add-book-btn" class="primary-button">+ Add book</button>
     `;
 
-  // Modal
+  // ---------------------------Modal-------------------------------
   const modal = document.createElement("div");
   modal.className = "book-modal";
   modal.id = "book-modal";
@@ -61,8 +67,14 @@ export function initAdminBooks() {
 
   modal.querySelector(".modal-close").addEventListener("click", closeModal);
 
+  // -------------------------------- Modal event Listner ---------------------------
+  // explanation: the modal is like a popup we add to the page, this modal is made for adding books manually or with an isbn with a call api
+  // from openLibrary.org api by the internet archive for the methodes i call them from my pre-made function from bookService.js
+
   modal.addEventListener("click", (event) => {
-    if (event.target === modal) closeModal();
+    if (event.target === modal) closeModal(); // if we click the modal we close
+    // it might look conter intuitif but myy code is very clear the modal is the black space with opacity
+    // modal-content is the actual content
 
     if (event.target.closest("#manual-choice")) {
       showManualForm();
@@ -91,14 +103,19 @@ export function initAdminBooks() {
   function render(books) {
     container.innerHTML = "";
 
+    // If we have no books
     if (books.length === 0) {
-      container.innerHTML = `
-                <p class="empty-state">No books found.</p>
-            `;
+      container.innerHTML = `<p class="empty-state">No books found.</p>`;
+      paginationContainer.replaceChildren();
+      currentPage = 1;
       return;
     }
+    const pagination = paginate(books, currentPage, pageSize);
 
-    books.forEach((book) => {
+    currentPage = pagination.currentPage;
+
+    pagination.items.forEach((book) => {
+      //We create an article for each book as a container for all information
       const card = document.createElement("article");
       card.className = "book-card";
 
@@ -132,7 +149,7 @@ export function initAdminBooks() {
       const copies = document.createElement("p");
       copies.textContent = `Copies: ${getAvailableCopies(book.id)}/${book.totalCopies}`;
 
-      info.append(title, author, isbn, copies);
+      info.append(title, author, isbn, copies); // We add all elements in info div
 
       const management = document.createElement("div");
       management.className = "book-management";
@@ -148,20 +165,29 @@ export function initAdminBooks() {
       remove.textContent = "Delete";
 
       management.append(edit, remove);
-      card.append(cover, info, management);
-      container.append(card);
+      card.append(cover, info, management); // We add the image/placeholder cover infos and buttons to the article
+      container.append(card); // We add the card to the container
+    });
+    renderPagination(paginationContainer, pagination, (page) => {
+      currentPage = page;
+      render(books);
     });
   }
 
   function applyFilters() {
+    // this was hard but i'll try to explain it
+    // this function fillters the books by the select #books-sort and will render with render( an array of sorted books )
     const query = searchInput?.value.trim().toLowerCase() || "";
-    const sort = sortSelect?.value || "title-asc";
+    const sort = sortSelect?.value || "title-asc"; // we get the value of the select
 
-    const books = searchBooks(query);
-    const [property, direction] = sort.split("-");
+    const books = searchBooks(query); // if we got a searche in the input it will return them as an array
+    const [property, direction] = sort.split("-"); // split the sort cause it is in this form
+    // property(author-title-totalCopies-publicationYear)-direction(asc or desc)
 
     const sortedBooks = [...books].sort((a, b) => {
-      let valueA = a[property] ?? "";
+      //we use spread operator for a fake copie and make the sort
+      // a and b are book type
+      let valueA = a[property] ?? ""; // prevent error from null or undifined
       let valueB = b[property] ?? "";
 
       if (typeof valueA === "number" && typeof valueB === "number") {
@@ -177,9 +203,10 @@ export function initAdminBooks() {
       return direction === "asc"
         ? valueA.localeCompare(valueB)
         : valueB.localeCompare(valueA);
+      // Se do a comparaison base on direction asc from low to bigger
     });
 
-    render(sortedBooks);
+    render(sortedBooks); // then render the sorted book based on the return
   }
 
   function showAddChoices() {
@@ -336,12 +363,14 @@ export function initAdminBooks() {
         `);
   }
 
-  // Form submissions
+  // Form submissions form the modal
   modal.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const form = event.target;
-    const formData = new FormData(form);
+    const form = event.target; // Get the form
+    const formData = new FormData(form); // We get the form data
+    // form data is like if you do GET or POST in php it will get data from a form input by name and save them
+    // IMPORTANT: I dont remeber very well about it but this is a more basic explanation
 
     // Manual creation
     if (form.id === "manual-book-form") {
@@ -359,9 +388,10 @@ export function initAdminBooks() {
           publicationYear: formData.get("publicationYear"),
           totalCopies: formData.get("totalCopies"),
           cover: formData.get("cover"),
-        });
+        }); //creat and push the book
 
         closeModal();
+        currentPage = 1;
         applyFilters();
       } catch (error) {
         modal.querySelector("#manual-error").textContent = error.message;
@@ -378,8 +408,8 @@ export function initAdminBooks() {
       submitButton.textContent = "Searching...";
 
       try {
-        pendingBook = await searchBookByISBN(isbn);
-        showBookPreview(pendingBook);
+        pendingBook = await searchBookByISBN(isbn); // await for api response
+        showBookPreview(pendingBook); // preview of the pending book
       } catch (error) {
         errorElement.textContent = error.message;
         submitButton.disabled = false;
@@ -392,7 +422,7 @@ export function initAdminBooks() {
       if (!pendingBook) return;
 
       try {
-        saveBookFromMetadata(pendingBook, formData.get("copies"));
+        saveBookFromMetadata(pendingBook, formData.get("copies")); // after the pending book is geted we save it and push it to localstorage
 
         closeModal();
         applyFilters();
@@ -408,6 +438,7 @@ export function initAdminBooks() {
     const deleteButton = event.target.closest(".delete-book");
 
     if (editButton) {
+      // I find it convinient to use alert promt and confirm to edit and not to use another time the modal
       const book = getBooks().find((item) => item.id === editButton.dataset.id);
       if (!book) return;
 
@@ -461,8 +492,15 @@ export function initAdminBooks() {
     .querySelector("#add-book-btn")
     .addEventListener("click", showAddChoices);
 
-  searchInput?.addEventListener("input", applyFilters);
-  sortSelect?.addEventListener("change", applyFilters);
+  sortSelect?.addEventListener("change", () => {
+    currentPage = 1;
+    applyFilters();
+  });
+
+  searchInput?.addEventListener("input", () => {
+    currentPage = 1;
+    applyFilters();
+  });
 
   applyFilters();
 }

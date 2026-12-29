@@ -1,5 +1,6 @@
 import { getBooks } from "../../../services/bookService.js";
 import { getClients } from "../../../services/clientService.js";
+import { paginate, renderPagination } from "../../../utils/pagination.js";
 
 import {
   getLoans,
@@ -18,6 +19,9 @@ export function initAdminLoans() {
   const bookSelect = document.querySelector("#loan-book");
   const durationSelect = document.querySelector("#loan-duration");
   const errorElement = document.querySelector("#loan-form-error");
+  const paginationContainer = document.querySelector("#loans-pagination");
+  let currentPage = 1;
+  const pageSize = 5;
 
   if (!container) {
     console.error("Loans container not found.");
@@ -57,8 +61,11 @@ export function initAdminLoans() {
       container.append(empty);
       return;
     }
+    const pagination = paginate(filteredLoans, currentPage, pageSize);
 
-    filteredLoans.forEach((loan) => {
+    currentPage = pagination.currentPage;
+
+    pagination.items.forEach((loan) => {
       const book = books.find((item) => item.id === loan.bookId);
       const member = clients.find((item) => item.id === loan.memberId);
 
@@ -95,6 +102,10 @@ export function initAdminLoans() {
       }
 
       container.append(card);
+    });
+    renderPagination(paginationContainer, pagination, (page) => {
+      currentPage = page;
+      render();
     });
   }
 
@@ -157,8 +168,15 @@ export function initAdminLoans() {
     }
   });
 
-  filterSelect?.addEventListener("change", render);
-  searchInput?.addEventListener("input", render);
+  filterSelect?.addEventListener("change", () => {
+    currentPage = 1;
+    render();
+  });
+
+  searchInput?.addEventListener("input", () => {
+    currentPage = 1;
+    render();
+  });
 
   container.addEventListener("click", (event) => {
     const button = event.target.closest(".return-btn");

@@ -7,14 +7,14 @@ import { defaultLoans } from "../storage/defaultLoans.js";
 const LOANS_KEY = "loans";
 
 export function getLoans() {
-    const storedLoans = localStorage.getItem("loans");
+    const storedLoans = localStorage.getItem(LOANS_KEY);
 
-    if (storedLoans === null) {
-        localStorage.setItem("loans", JSON.stringify(defaultLoans));
+    if (storedLoans === null) { // if nothing return the init of loans
+        localStorage.setItem(LOANS_KEY, JSON.stringify(defaultLoans));
         return defaultLoans;
     }
 
-    return JSON.parse(storedLoans);
+    return JSON.parse(storedLoans); // return stored loans
 }
 
 function saveLoans(loans) {
@@ -23,11 +23,9 @@ function saveLoans(loans) {
 
 // Calculate loan status dynamically
 export function getLoanStatus(loan) {
-    if (loan.returnedAt) return "returned";
+    if (loan.returnedAt) return "returned"; // if returnAt is not null it will return returned (that was Obvious)
 
-    return new Date(loan.dueAt) < new Date()
-        ? "overdue"
-        : "active";
+    return new Date(loan.dueAt) < new Date() ? "overdue" : "active"; // if the loan due < today date it's an over due
 }
 
 // Create a new loan
@@ -35,7 +33,7 @@ export function createLoan(bookId, memberId, duration = 14) {
     const books = getBooks();
     const loans = getLoans();
 
-    const book = books.find(book => book.id === bookId);
+    const book = books.find(book => book.id === bookId); // find book
 
     if (!book) {
         throw new Error("Book not found.");
@@ -52,7 +50,7 @@ export function createLoan(bookId, memberId, duration = 14) {
     const borrowedAt = new Date();
     const dueAt = new Date(borrowedAt);
 
-    dueAt.setDate(dueAt.getDate() + duration);
+    dueAt.setDate(dueAt.getDate() + duration); // due = todays date + duration
 
     const loan = {
         id: crypto.randomUUID(),
@@ -65,7 +63,7 @@ export function createLoan(bookId, memberId, duration = 14) {
 
 
 
-    loans.push(loan);
+    loans.push(loan); // push the loan
     saveLoans(loans);
 
     return loan;
@@ -120,6 +118,7 @@ export function getOverduLoans() {
     );
 }
 
+// Get borowed copies value by book
 export function getBorrowedCopies(bookId) {
     return getLoans().filter(
         loan => loan.bookId === bookId && loan.returnedAt === null

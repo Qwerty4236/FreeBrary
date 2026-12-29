@@ -1,0 +1,24 @@
+/* .dark-theme #app-content {
+  background-color: var(--Primary);
+}
+
+.dark-theme,
+.dark-theme *:not(svg):not(svg *) {
+  color: var(--Secondary);
+  border-color: var(--Secondary) !important;
+}
+
+.dark-theme button {
+  background-color: var(--Secondary) !important;
+  color: var(--Primary) !important;
+}
+.dark-theme button:hover {
+  background-color: var(--Primary) !important;
+  color: var(--Secondary) !important;
+}
+
+.dark-theme button:disabled {
+  background-color: var(--SuperLightGray) !important;
+  color: var(--Gray) !important;
+  border-color: var(--Gray) !important;
+} */

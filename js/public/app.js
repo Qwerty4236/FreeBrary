@@ -1,8 +1,8 @@
-import { createPublicRouter } from "./router.js";
-import { fetchPage } from "../utils/fetchPage.js";
-import { initHeader } from "../components/header.js";
+import { createPublicRouter } from "./router.js"; // public routing
+import { fetchPage } from "../utils/fetchPage.js"; // fetching pages (GOATED function ngl)
+import { initHeader } from "../components/header.js"; // for header global working
 
-export async function initPublicApp() {
+export async function initPublicApp() { // init the public app
     const headerElement = document.querySelector("#header");
     const footerElement = document.querySelector("#footer");
 

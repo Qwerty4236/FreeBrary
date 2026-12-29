@@ -1,6 +1,6 @@
 import { shakeElement } from "../animations/core/shake.js";
 import { loginToApp } from "../services/clientService.js";
-import { createSession } from "../services/clientService.js";
+import { createSession } from "../services/sessionService.js";
 import { getSession } from "../services/sessionService.js";
 
 export function initLogin() {
@@ -9,9 +9,7 @@ export function initLogin() {
     const passwordInput = document.querySelector("#password");
     const error = document.querySelector(".error");
 
-    if(getSession(
-
-    )){
+    if(getSession()){
         window.location.href = "/app/dashboard";
     }
 
@@ -20,7 +18,7 @@ export function initLogin() {
     form.addEventListener("submit", (event) => {
         event.preventDefault();
 
-        const client = loginToApp(emailInput.value, passwordInput.value);
+        const client = loginToApp(emailInput.value, passwordInput.value); // it return a client
 
         if (!client) {
             if (error) error.textContent = "Invalid email or password";
@@ -31,7 +29,6 @@ export function initLogin() {
 
         createSession(client.role, client.id);
 
-        // Navigate to the private application
         window.location.href = "/app/dashboard";
     });
 }

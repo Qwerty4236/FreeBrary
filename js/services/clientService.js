@@ -25,8 +25,7 @@ class Client {
   }
 }
 
-function generateUniqueId(clients = []) {
-  // just to be sure XD
+function generateUniqueId(clients = []) { // just to be sure XD
   let id;
 
   do {
@@ -36,7 +35,7 @@ function generateUniqueId(clients = []) {
   return id;
 }
 
-export function initializeClients() {
+export function initializeClients() { // init client
   const clients = localStorage.getItem("clients");
 
   if (!clients) {
@@ -44,78 +43,73 @@ export function initializeClients() {
   }
 }
 
+// Create a client with email and password
+
 export function createClient(email, password) {
-  const clients = JSON.parse(localStorage.getItem("clients")) || [];
+  const clients = JSON.parse(localStorage.getItem("clients")) || []; // local host geter
 
-  const normalizedEmail = email.trim().toLowerCase();
+  const normalizedEmail = email.trim().toLowerCase(); // trim and normalize the email
 
-  const emailExists = clients.some(
+  const emailExists = clients.some( // if there is a client with same email return true
     (client) => client.email.toLowerCase() === normalizedEmail,
   );
 
-  if (emailExists) {
+  if (emailExists) { // if true return false (thanks Captain Obvious) 
     return false;
   }
 
-  const client = new Client(normalizedEmail, password, clients);
+  const client = new Client(normalizedEmail, password, clients); // new class client that get the email password and clients to generate a new id 
 
-  clients.push(client);
+  clients.push(client); // push that hoe
 
-  localStorage.setItem("clients", JSON.stringify(clients));
+  localStorage.setItem("clients", JSON.stringify(clients)); // save that hoe
 
-  return true;
+  return true; // user saved
 }
 
-export function createSession(userRole, uuid) {
-  const sessionUser = {
-    role: userRole,
-    id: uuid,
-  };
-
-  localStorage.setItem("session", JSON.stringify(sessionUser));
-}
-
+// Help to make a login it does just check and return to use for example in createSession
 export function loginToApp(email, password) {
   const clients = JSON.parse(localStorage.getItem("clients")) || [];
 
-  const client = clients.find(
+  const client = clients.find( // find a client with same email and password
     (client) =>
       client.email.toLowerCase() === email.trim().toLowerCase() &&
       client.password === password,
   );
 
-  if (!client) return null;
+  if (!client) return null; // if there is no such client return null
 
-  return client;
+  return client; //return the client
 }
 
-export function getClientById(id) {
+export function getClientById(id) { // get client by id
   const clients = JSON.parse(localStorage.getItem("clients")) || [];
 
   return clients.find((client) => client.id === id) || null;
 }
 
 export function getClients() {
-  return JSON.parse(localStorage.getItem("clients")) || [];
+  return JSON.parse(localStorage.getItem("clients")) || []; // local storage geter
 }
 
+// Update a client
 export function updateClient(id, updates) {
   const clients = getClients();
 
-  const clientIndex = clients.findIndex(
+  const clientIndex = clients.findIndex( // find by id a member to update
     (client) => client.id === id && client.role === "member",
   );
 
-  if (clientIndex === -1) return false;
+  if (clientIndex === -1) return false; // if they didn't find return false
 
-  const client = clients[clientIndex];
+  const client = clients[clientIndex]; // get the client by index
 
   // Validate email
-  const email = updates.email?.trim().toLowerCase();
+  const email = updates.email?.trim().toLowerCase(); // get the updated email and normalize it
 
   if (!email) return false;
 
-  const emailExists = clients.some(
+  const emailExists = clients.some( // if the email exist will return false in GOTO: 116
     (existing) => existing.id !== id && existing.email.toLowerCase() === email,
   );
 
@@ -136,6 +130,7 @@ export function updateClient(id, updates) {
   return true;
 }
 
+// Delete client (captain Obvious returns XD)
 export function deleteClient(id) {
   const clients = getClients();
 
@@ -149,4 +144,31 @@ export function deleteClient(id) {
   localStorage.setItem("clients", JSON.stringify(updatedClients));
 
   return true;
+}
+
+// Update self email
+export function updateOwnEmail(id, newEmail) {
+    const clients = getClients();
+
+    const client = clients.find(client => client.id === id); // find the client with my id
+
+    if (!client) return false;
+
+    const email = newEmail.trim().toLowerCase(); // normalize
+
+    if (!email) return false;
+
+    const emailExists = clients.some( // email exist = false 
+        existing =>
+            existing.id !== id &&
+            existing.email.toLowerCase() === email
+    );
+
+    if (emailExists) return false;
+
+    client.email = email; // Update
+
+    localStorage.setItem("clients", JSON.stringify(clients)); // Save
+
+    return true;
 }

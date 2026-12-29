@@ -1,0 +1,78 @@
+
+<section class="settings-page">
+    <header class="page-header">
+        <div>
+            <p class="page-eyebrow">PREFERENCES</p>
+            <h1>Settings</h1>
+            <p>Manage your account and application preferences.</p>
+        </div>
+    </header>
+
+    <div class="settings-sections">
+
+        <!-- Account -->
+        <section class="settings-card">
+            <div class="settings-card-header">
+                <h2>Account</h2>
+                <p>Manage your account information.</p>
+            </div>
+
+            <form id="email-form" class="settings-form">
+                <label for="settings-email">Email address</label>
+
+                <div class="settings-input-group">
+                    <input
+                        type="email"
+                        id="settings-email"
+                        required
+                        autocomplete="email"
+                    >
+                    <button type="submit">Save email</button>
+                </div>
+
+                <p id="email-feedback" class="settings-feedback"></p>
+            </form>
+        </section>
+
+        <!-- Language -->
+        <section class="settings-card">
+            <div class="settings-card-header">
+                <h2>Language</h2>
+                <p>Choose your preferred language.</p>
+            </div>
+
+            <div class="settings-option">
+                <div>
+                    <h3>Application language</h3>
+                    <p>Choose the language used throughout the application.</p>
+                </div>
+
+                <select id="settings-language">
+                    <option value="en">English</option>
+                    <option value="fr">Français</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Appearance -->
+        <!-- <section class="settings-card">
+            <div class="settings-card-header">
+                <h2>Appearance</h2>
+                <p>Customize how FreeBrary looks.</p>
+            </div>
+
+            <div class="settings-option">
+                <div>
+                    <h3>Dark mode</h3>
+                    <p>Use a darker color scheme across the application.</p>
+                </div>
+
+                <label class="settings-switch">
+                    <input type="checkbox" id="settings-dark-mode">
+                    <span class="settings-switch-slider"></span>
+                </label>
+            </div>
+        </section> -->
+
+    </div>
+</section>

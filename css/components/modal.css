@@ -42,12 +42,11 @@ body.modal-open {
   margin: 15px;
   border: 0;
   background: none;
-  font-size: 28px;
+  font-size: 20px;
 }
 
 .book-modal-content h2 {
   margin: 10px 0;
-  font-size: 28px;
 }
 
 .add-book-choices {
@@ -96,7 +95,6 @@ body.modal-open {
 .book-form label {
   display: grid;
   gap: 7px;
-  font-size: 13px;
 }
 
 .book-form input {
@@ -104,8 +102,7 @@ body.modal-open {
   padding: 12px;
   border: 1px solid var(--Primary);
   background: transparent;
-  color: inherit;
-  font: inherit;
+  color: var(--Primary);
 }
 
 .book-form input:focus {
@@ -122,12 +119,22 @@ body.modal-open {
 
 .modal-error {
   color: var(--ErrorText);
-  font-size: 13px;
+}
+.modal-actions button {
+  padding: 5px 20px;
+  color: var(--Primary);
+  background-color: var(--Secondary);
+  border: 1px solid currentColor;
+  font-weight: 700;
+  transition: 0.3s;
+}
+.modal-actions button:hover {
+  background-color: var(--Primary);
+  color: var(--Secondary);
 }
 
 .modal-actions button:disabled {
   opacity: 0.5;
-  cursor: not-allowed;
 }
 
 .book-preview {
@@ -156,7 +163,6 @@ body.modal-open {
 
 .book-preview-info p {
   margin: 6px 0;
-  font-size: 13px;
 }
 
 @media (max-width: 768px) {

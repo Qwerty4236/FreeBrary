@@ -4,6 +4,7 @@ import { renderIcons } from "../utils/featIconLoading.js";
 export function createAppRouter(routes) {
     const content = document.querySelector("#content");
 
+    // same as the public router but we got a new line route.init
     async function loadPage(path) {
         const route = routes[path];
 
@@ -19,7 +20,7 @@ export function createAppRouter(routes) {
             document.querySelectorAll(".sidebar-nav a[data-link], .sidebar-footer a[data-link]").forEach(link => {
                 link.classList.toggle("active", link.pathname === path);
             });
-            // Initialize page-specific components here
+            // initialize page-specific components and behavior
             if (route.init) {
                 await route.init();
             }

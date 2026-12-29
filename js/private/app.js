@@ -6,22 +6,22 @@ import { getClientById } from "../services/clientService.js";
 import { createAppRouter } from "./router.js";
 import { initBooks } from "./pages/book.js";
 import { initLoans } from "./pages/loans.js";
-import { initDashboard } from "./pages/dashboard.js";
 import { initMemberDashboard } from "./pages/user/memberDashboad.js";
 import { initAdminDashboard } from "./pages/admin/adminDashboard.js";
 import { initMembers } from "./pages/admin/members.js";
+import { initSettings } from "./pages/settings.js";
 
 export async function initApp() {
-  const session = getSession();
+  const session = getSession(); // we get the session to see if we log the user or not
 
-  if (!session) {
+  if (!session) { // if there is no session go back to login
     window.location.replace("/login");
     return;
   }
 
-  const client = getClientById(session.id);
+  const client = getClientById(session.id); // get client by id on session
 
-  if (!client || client.role !== session.role) {
+  if (!client || client.role !== session.role) { // if somthing is weird remove local storage and go back to log
     localStorage.removeItem("session");
     window.location.replace("/login");
     return;
@@ -29,16 +29,12 @@ export async function initApp() {
 
   const app = document.querySelector("#app");
 
-  app.innerHTML = renderAppShell(session.role);
-  initSidebar();
+  app.innerHTML = renderAppShell(session.role); // render the app shell in the main container #app
+  initSidebar(); // init sideBar logout
 
-  const routes = {
+  const routes = { // the routes for router
     "/app/dashboard": {
-      file:
-        client.role === "admin"
-          ? "/pages/private/dashboard.html"
-          : "/pages/private/dashboard-member.html",
-
+      file: client.role === "admin" ? "/pages/private/dashboard.html" : "/pages/private/dashboard-member.html",
       init: client.role === "admin" ? initAdminDashboard : initMemberDashboard,
     },
 
@@ -53,6 +49,7 @@ export async function initApp() {
     },
     "/app/settings": {
       file: "/pages/private/settings.html",
+      init: initSettings,
     },
   };
 

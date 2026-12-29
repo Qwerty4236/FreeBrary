@@ -3,13 +3,18 @@ import {
   searchBooks,
 } from "../../../services/bookService.js";
 
+import { paginate, renderPagination } from "../../../utils/pagination.js";
+
 // I fucking hate that shit 9 fucking hour
 export function initMemberBooks() {
   const container = document.querySelector("#books-container");
   const searchInput = document.querySelector("#books-search");
   const filterSelect = document.querySelector("#books-sort");
   const actions = document.querySelector("#books-actions");
- 
+  const paginationContainer = document.querySelector("#books-pagination");
+  let currentPage = 1;
+  const pageSize = 10;
+
   if (!container) return;
 
   // Members don't need management actions.
@@ -20,10 +25,15 @@ export function initMemberBooks() {
 
     if (filteredBooks.length === 0) {
       container.innerHTML = `<p class="empty-state">No books found.</p>`;
+      paginationContainer.replaceChildren();
+      currentPage = 1;
       return;
     }
+    const pagination = paginate(filteredBooks, currentPage, pageSize);
 
-    filteredBooks.forEach((book) => {
+    currentPage = pagination.currentPage;
+
+    pagination.items.forEach((book) => {
       const card = document.createElement("article");
       card.className = "book-card";
 
@@ -67,6 +77,10 @@ export function initMemberBooks() {
       card.append(cover, info);
       container.appendChild(card);
     });
+    renderPagination(paginationContainer, pagination, (page) => {
+      currentPage = page;
+      render(filteredBooks);
+    });
   }
 
   function applyFilters() {
@@ -101,8 +115,15 @@ export function initMemberBooks() {
     render(sortedBooks);
   }
 
-  searchInput?.addEventListener("input", applyFilters);
-  filterSelect?.addEventListener("change", applyFilters);
+  filterSelect?.addEventListener("change", () => {
+    currentPage = 1;
+    applyFilters();
+  });
+
+  searchInput?.addEventListener("input", () => {
+    currentPage = 1;
+    applyFilters();
+  });
 
   applyFilters();
 }

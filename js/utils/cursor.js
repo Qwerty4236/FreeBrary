@@ -39,6 +39,6 @@ export function initCursor() {
         upCursor(cursor);
     });
     document.addEventListener('contextmenu', (event) => {
-        event.preventDefault();
+        event.preventDefault(); // remove the fucking context menu
     });
 }

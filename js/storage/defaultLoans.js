@@ -1,6 +1,7 @@
+// init some the loans
 const now = new Date();
 
-function daysAgo(days) {
+function daysAgo(days) { // get days ago (why the fuck i explain this func)
     const date = new Date(now);
     date.setDate(date.getDate() - days);
     return date.toISOString();
@@ -80,7 +81,7 @@ export const defaultLoans = [
     {
         id: "loan-009",
         bookId: "b4f907bf-7507-4c9f-9563-3531aad13303",
-        memberId: "3a86370d-56c8-48d3-a2a8-aae425687181",
+        memberId: "user-001",
         borrowedAt: daysAgo(35),
         dueAt: daysAgo(21),
         returnedAt: daysAgo(22)

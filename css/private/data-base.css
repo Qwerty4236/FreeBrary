@@ -91,7 +91,6 @@
 .member-form label {
   display: grid;
   gap: 8px;
-  font-size: 13px;
 }
 
 .member-form input {
@@ -114,7 +113,7 @@
 
 #member-form-error {
   color: var(--ErrorText);
-  font-size: 13px;
+  letter-spacing: -.8px;
 }
 
 /* Members table */
@@ -182,6 +181,9 @@
     font-size: 11px;
   }
 
+  .member-actions button{
+    font-size: 11px;
+  }
   .member-actions {
     flex-direction: column;
   }

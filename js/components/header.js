@@ -12,7 +12,7 @@ export function initHeader() {
     const links = nav.querySelectorAll(".nav-link");
     const toggle = header.querySelector(".nav-toggle");
     const mobileBreakpoint = 768;
-    const initfot=initFooter();
+    const initfot=initFooter(); // init the footer in header (big brain move)
 
     let isOpen = false;
 
@@ -21,10 +21,11 @@ export function initHeader() {
     }
 
     function closeMenu() {
-        if (!isMobile() || !isOpen) return;
+        if (!isMobile()) return; // if not mobile 
 
         isOpen = false;
 
+        // Accessibility shi
         toggle.setAttribute("aria-expanded", "false");
         toggle.setAttribute("aria-label", "Open navigation");
 
@@ -32,10 +33,11 @@ export function initHeader() {
     }
 
     function openMenu() {
-        if (!isMobile() || isOpen) return;
+        if (!isMobile()) return;
 
         isOpen = true;
 
+        // Accessibility shi
         toggle.setAttribute("aria-expanded", "true");
         toggle.setAttribute("aria-label", "Close navigation");
 
@@ -50,34 +52,29 @@ export function initHeader() {
         }
     });
 
-    links.forEach(link => {
+    links.forEach(link => { // on click of a link close that hoe
         link.addEventListener("click", () => {
             closeMenu();
         });
     });
 
-    document.addEventListener("keydown", event => {
+    document.addEventListener("keydown", event => { // if escape is pressed close that hoe
         if (event.key === "Escape") {
             closeMenu();
         }
     });
 
     function handleResize() {
-        if (isMobile()) {
+        if (isMobile()) { // if mobile init that shi
             isOpen = false;
 
-            nav.classList.remove("active-pill");
             nav.style.height = "0px";
-
             toggle.setAttribute("aria-expanded", "false");
-
             return;
         }
 
         // Restore desktop navbar.
-        nav.classList.remove("active-pill");
         nav.style.height = "";
-
         isOpen = false;
 
         toggle.setAttribute("aria-expanded", "false");
@@ -92,34 +89,34 @@ export function initHeader() {
 
     function updateActiveLink(path) {
         const hiddenRoutes = ["/login", "/signup"];
-        const isHidden = hiddenRoutes.includes(path);
+        const isHidden = hiddenRoutes.includes(path); // return true if path is included in hiddenRoutes
 
         header.style.display = isHidden ? "none" : "";
-        initfot.display(path);
+        initfot.display(path); // init and display the footer with header
 
-        if (isHidden) {
+        if (isHidden) { // if true close the nav menu
             closeMenu();
             return;
         }
 
-        const activeLink = [...links].find(
+        const activeLink = [...links].find( // find the active link 
             link => link.pathname === path
         );
 
         if (!activeLink) return;
 
-        links.forEach(link => {
+        links.forEach(link => { // toggle if the link is the active link
             link.classList.toggle("active", link === activeLink);
         });
 
-        if (!isMobile()) {
+        if (!isMobile()) { // if not mobile use the animate indicator to animate the indicator for active link
             animateIndicator(indicator, activeLink);
         }
     }
 
-    handleResize();
+    handleResize(); // execute the resize handler
 
-    updateActiveLink(window.location.pathname);
+    updateActiveLink(window.location.pathname); // init the update link
 
     return { updateActiveLink };
 }

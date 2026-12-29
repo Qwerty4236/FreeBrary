@@ -1,6 +1,7 @@
 @import url('./base/init.css');
 @import url('./base/variables.css');
 @import url('./base/font.css');
+@import url('./base/darkMode.css');
 
 @import url('./public/home.css');
 @import url('./public/about_us.css');
@@ -10,14 +11,15 @@
 @import url('./components/cta.css');
 @import url('./components/header.css');
 @import url('./components/footer.css');
-
+@import url('./components/sidebar.css');
 @import url('./components/curssor.css');
 @import url('./components/tansitionbg.css');
+@import url('./components/modal.css');
+@import url('./components/pagination.css');
 
-@import url('./components/sidebar.css');
+
 @import url('./private/dashboard.css');
 @import url('./private/books.css');
 @import url('./private/loans.css');
 @import url('./private/data-base.css');
-
-@import url('./components/modal.css');
+@import url('./private/settings.css');

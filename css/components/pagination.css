@@ -1,0 +1,32 @@
+.pagination{
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.pagination button{
+  padding: 5px 20px;
+  color: var(--Primary);
+  background-color: var(--Secondary);
+  border: 1px solid currentColor;
+  font-weight: 700;
+  transition: .3s;
+}
+.pagination button:hover{
+  background-color: var(--Primary);
+  color: var(--Secondary);
+}
+
+.pagination button:disabled{
+  background-color: var(--SuperLightGray);
+  color: var(--Gray);
+  border-color: var(--Gray);
+}
+
+@media (max-width: 768px) {
+  .pagination{
+    justify-content: center;
+    gap: 5px;
+  }
+}
